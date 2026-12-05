@@ -51,7 +51,11 @@
        RESET & BASE
     ═══════════════════════════════════════════════ */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+      overflow-x: hidden;
+    }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -59,8 +63,12 @@
       color: var(--text-1);
       line-height: 1.6;
       overflow-x: hidden;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
     }
 
     ::selection {
@@ -227,25 +235,27 @@
     ═══════════════════════════════════════════════ */
     .hero {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 120px 16px 80px;
       position: relative;
+      overflow: hidden;
     }
 
     .hero-glow {
       position: absolute;
-      width: 700px;
-      height: 700px;
+      width: min(700px, 100vw);
+      height: min(700px, 100vw);
       border-radius: 50%;
       filter: blur(150px);
       pointer-events: none;
       opacity: 0.3;
     }
     .hero-glow-1 { top: -150px; left: 50%; transform: translateX(-70%); background: rgba(0,232,138,0.12); }
-    .hero-glow-2 { bottom: -100px; right: -150px; background: rgba(0,212,255,0.08); }
+    .hero-glow-2 { bottom: -100px; right: 0; background: rgba(0,212,255,0.08); }
 
     .hero-content {
       position: relative;
@@ -1067,33 +1077,76 @@
         padding: 12px 16px;
         gap: 4px;
         box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        z-index: 101;
       }
       .nav-links.show .nav-cta { margin-left: 0; justify-content: center; }
       .mobile-menu-btn { display: flex; }
 
-      .hero { min-height: auto; padding: 110px 16px 60px; }
-      .hero h1 { font-size: 36px; }
-      .hero-metrics { gap: 24px; }
+      .hero { min-height: 100vh; min-height: 100dvh; padding: 100px 16px 60px; }
+      .hero h1 { font-size: clamp(28px, 8vw, 36px); }
+      .hero-desc { font-size: 15px; margin-bottom: 28px; }
+      .hero-metrics { gap: 24px; margin-top: 40px; }
       .metric-value { font-size: 24px; }
+      .metric-label { font-size: 10px; }
       .section-spacing { padding: 60px 0; }
-      .section-heading { font-size: 26px; }
+      .section-heading { font-size: clamp(22px, 6vw, 26px); }
 
-      .week-trigger { padding: 16px; }
-      .week-panel-inner { padding: 4px 16px 16px; }
-      .file-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .about-text { font-size: 14px; }
+      .terminal-body { font-size: 12px; }
+
+      .week-trigger { padding: 14px 16px; gap: 10px; }
+      .week-trigger-info h3 { font-size: 14px; }
+      .week-trigger-info p { font-size: 12px; }
+      .week-panel-inner { padding: 4px 12px 14px; }
+      .file-row { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
+      .file-row-left { gap: 10px; }
       .file-row-right { margin-left: 0; }
-      .btn-sm { flex: 1; justify-content: center; }
+      .btn-sm { flex: 1; justify-content: center; padding: 10px 14px; }
       .week-num { width: 40px; height: 40px; font-size: 14px; }
+      .file-label { font-size: 12px; }
+      .file-type { width: 34px; height: 34px; font-size: 9px; }
 
-      .connect-card { padding: 40px 24px; }
-      .footer-inner { justify-content: center; text-align: center; }
+      .connect-card { padding: 40px 20px; }
+      .connect-card h2 { font-size: clamp(22px, 6vw, 30px); }
+      .connect-card p { font-size: 14px; }
+      .footer-inner { flex-direction: column; justify-content: center; text-align: center; }
+
+      .modal-box { height: 95vh; height: 95dvh; border-radius: 12px; }
+      .modal-bg { padding: 8px; }
+
+      .scroll-indicator { display: none; }
     }
 
     @media (max-width: 480px) {
-      .hero-actions { flex-direction: column; align-items: center; }
+      .container { padding: 0 14px; }
+      .hero { padding: 90px 14px 50px; }
+      .hero h1 { font-size: clamp(26px, 8vw, 32px); }
+      .hero-status { font-size: 10px; padding: 6px 14px 6px 10px; }
+      .hero-desc { font-size: 14px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
       .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-      .connect-actions { flex-direction: column; align-items: center; }
+      .hero-metrics { gap: 20px; }
+      .metric-value { font-size: 22px; }
+
+      .info-card { padding: 14px 16px; gap: 12px; }
+      .info-card-icon { width: 38px; height: 38px; }
+
+      .week-trigger-right .badge { font-size: 10px; padding: 3px 8px; }
+      .badge-practical { display: none; }
+
+      .connect-actions { flex-direction: column; align-items: stretch; }
       .btn-linkedin, .btn-github { width: 100%; justify-content: center; }
+
+      .section-spacing { padding: 48px 0; }
+    }
+
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 24px; }
+      .hero-desc { font-size: 13px; }
+      .nav-name { font-size: 13px; }
+      .metric-value { font-size: 20px; }
+      .week-trigger { padding: 12px; }
+      .week-num { width: 36px; height: 36px; font-size: 13px; border-radius: 10px; }
     }
   </style>
 </head>
@@ -1537,8 +1590,9 @@
       var canvas = document.getElementById('particleCanvas');
       var ctx = canvas.getContext('2d');
       var particles = [];
-      var maxParticles = 60;
-      var connectDist = 140;
+      var isMobile = window.innerWidth < 768;
+      var maxParticles = isMobile ? 25 : 60;
+      var connectDist = isMobile ? 100 : 140;
       var mouse = { x: null, y: null };
 
       function resize() {
