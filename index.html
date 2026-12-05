@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShelter Internship — Abhishek KV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --bg-card-hover: #1c1c28;
+      --border: #232334;
+      --border-hover: #2e2e44;
+      --text-primary: #e8e8ed;
+      --text-secondary: #9494a8;
+      --text-muted: #5e5e72;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --accent-glow: rgba(108, 92, 231, 0.15);
+      --cyan: #00cec9;
+      --cyan-glow: rgba(0, 206, 201, 0.12);
+      --green: #00b894;
+      --orange: #f39c12;
+      --red: #e74c3c;
+      --gradient-1: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      --gradient-2: linear-gradient(135deg, #00cec9, #55efc4);
+      --gradient-hero: linear-gradient(160deg, #0a0a0f 0%, #12121a 40%, #0f0f1a 100%);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 24px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 48px rgba(0,0,0,0.5);
+      --radius: 12px;
+      --radius-lg: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animated background grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(108,92,231,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108,92,231,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-1 { top: -200px; right: -100px; background: rgba(108,92,231,0.15); }
+    .bg-glow-2 { bottom: -200px; left: -100px; background: rgba(0,206,201,0.1); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow-md); }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gradient-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: white;
+    }
+
+    .nav-title {
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: var(--bg-card);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 80px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(108,92,231,0.25);
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .gradient-text {
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* Stats row */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--gradient-2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Section */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Week cards */
+    .week-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .week-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .week-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+    }
+    .week-header:hover { background: var(--bg-card-hover); }
+
+    .week-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .week-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .week-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .week-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .week-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .file-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      transition: transform 0.3s ease;
+    }
+    .week-card.open .chevron { transform: rotate(180deg); }
+
+    .week-files {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .week-card.open .week-files {
+      max-height: 800px;
+    }
+
+    .files-inner {
+      padding: 0 24px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      margin-top: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      transition: all 0.2s;
+    }
+    .file-item:hover {
+      border-color: var(--border);
+      background: var(--bg-card-hover);
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .file-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid rgba(231, 76, 60, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    .file-name {
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-view {
+      background: var(--accent-glow);
+      color: var(--accent-light);
+      border: 1px solid rgba(108,92,231,0.2);
+    }
+    .btn-view:hover {
+      background: rgba(108,92,231,0.25);
+      border-color: rgba(108,92,231,0.4);
+    }
+
+    .btn-download {
+      background: var(--cyan-glow);
+      color: var(--cyan);
+      border: 1px solid rgba(0,206,201,0.15);
+    }
+    .btn-download:hover {
+      background: rgba(0,206,201,0.2);
+      border-color: rgba(0,206,201,0.35);
+    }
+
+    /* Timeline connector */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 21px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--cyan), transparent);
+      border-radius: 2px;
+    }
+
+    .timeline .week-card {
+      position: relative;
+    }
+    .timeline .week-card::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 32px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--accent);
+      z-index: 2;
+    }
+    .timeline .week-card:nth-child(2)::before { border-color: #a29bfe; }
+    .timeline .week-card:nth-child(3)::before { border-color: var(--cyan); }
+    .timeline .week-card:nth-child(4)::before { border-color: var(--green); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 60px 0 40px;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-link {
+      color: var(--accent-light);
+      text-decoration: none;
+    }
+    .footer-link:hover { text-decoration: underline; }
+
+    /* Mobile menu */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* PDF Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 900px;
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { color: var(--text-primary); border-color: var(--border-hover); }
+
+    .modal-body {
+      flex: 1;
+      overflow: hidden;
+    }
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .hero { padding: 110px 0 60px; }
+      .hero h1 { font-size: 32px; }
+      .stats { gap: 20px; }
+      .week-header { padding: 16px; }
+      .files-inner { padding: 0 16px 16px; }
+      .file-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .file-actions { width: 100%; }
+      .btn { flex: 1; justify-content: center; }
+      .timeline { padding-left: 16px; }
+      .file-name { font-size: 12px; }
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <div class="nav-logo">CS</div>
+        <span class="nav-title">CyberShelter</span>
+      </a>
+      <div class="nav-links">
+        <a href="#weeks">Weeks</a>
+        <a href="https://github.com/abhisheqjr/CyberShelter-Internship" target="_blank">GitHub</a>
+      </div>
+      <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Cybersecurity Internship
+      </div>
+      <h1>
+        CyberShelter<br>
+        <span class="gradient-text">Internship Reports</span>
+      </h1>
+      <p class="hero-sub">
+        A collection of weekly reports and practical assessments from the CyberShelter cybersecurity internship program by Abhishek KV.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">04</div>
+          <div class="stat-label">Weeks</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">17</div>
+          <div class="stat-label">Reports</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">02</div>
+          <div class="stat-label">Practicals</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Weeks Section -->
+  <section id="weeks">
+    <div class="container">
+      <div class="section-header fade-in">
+        <div class="section-icon" style="background: var(--accent-glow); color: var(--accent-light);">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="14" height="14" rx="2"/><path d="M16 2v4M8 2v4M3 10h14"/></svg>
+        </div>
+        <div>
+          <div class="section-title">Weekly Progress</div>
+          <div class="section-desc">Click each week to explore reports and assessments</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+
+        <!-- Week 00 -->
+        <div class="week-card fade-in" data-week="0">
+          <div class="week-header" onclick="toggleWeek(this)">
+            <div class="week-header-left">
+              <div class="week-number" style="background: var(--gradient-1);">00</div>
+              <div class="week-info">
+                <h3>Onboarding</h3>
+                <p>Introduction &amp; orientation</p>
+              </div>
+            </div>
+            <div class="week-meta">
+              <span class="file-count">1 file</span>
+              <svg class="chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="week-files">
+            <div class="files-inner">
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">CyberShelter Week 1 Onboarding Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-00-Onboarding/CyberShelter_Week1_Onboarding_Report_Abhishek_KV.pdf', 'Onboarding Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-00-Onboarding/CyberShelter_Week1_Onboarding_Report_Abhishek_KV.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Week 01 -->
+        <div class="week-card fade-in" data-week="1">
+          <div class="week-header" onclick="toggleWeek(this)">
+            <div class="week-header-left">
+              <div class="week-number" style="background: linear-gradient(135deg, #a29bfe, #6c5ce7);">01</div>
+              <div class="week-info">
+                <h3>Week 01</h3>
+                <p>Practical delivery &amp; daily reports</p>
+              </div>
+            </div>
+            <div class="week-meta">
+              <span class="file-count">7 files</span>
+              <svg class="chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="week-files">
+            <div class="files-inner">
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Week 1 Practical Delivery Test</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Abhishek_Week1_Practical_Delivery_Test.pdf', 'Week 1 Practical Test')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Abhishek_Week1_Practical_Delivery_Test.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 1 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Abhishek_Week2_Day1.pdf', 'Day 1 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Abhishek_Week2_Day1.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 2 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Week2_Day2_Report.pdf', 'Day 2 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Week2_Day2_Report.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 3 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Week2_Day3.pdf', 'Day 3 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Week2_Day3.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 4 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Week2_Day4.pdf', 'Day 4 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Week2_Day4.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 5 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Week2_Day5.pdf', 'Day 5 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Week2_Day5.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 6 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-01/Week2_Day6.pdf', 'Day 6 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-01/Week2_Day6.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Week 02 -->
+        <div class="week-card fade-in" data-week="2">
+          <div class="week-header" onclick="toggleWeek(this)">
+            <div class="week-header-left">
+              <div class="week-number" style="background: var(--gradient-2);">02</div>
+              <div class="week-info">
+                <h3>Week 02</h3>
+                <p>Networking practical &amp; daily reports</p>
+              </div>
+            </div>
+            <div class="week-meta">
+              <span class="file-count">7 files</span>
+              <svg class="chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="week-files">
+            <div class="files-inner">
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Week 2 Practical Test — Networking</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Abhishek_Week2_Practical_Test_Networking.pdf', 'Week 2 Practical Test')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Abhishek_Week2_Practical_Test_Networking.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 8 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Phase1_Week2_Day8.pdf', 'Day 8 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Phase1_Week2_Day8.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 9 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Phase1_Week2_Day9.pdf', 'Day 9 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Phase1_Week2_Day9.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 10 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Phase1_Week2_Day10.pdf', 'Day 10 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Phase1_Week2_Day10.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 11 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Phase1_Week2_Day11.pdf', 'Day 11 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Phase1_Week2_Day11.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 12 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Phase1_Week2_Day12.pdf', 'Day 12 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Phase1_Week2_Day12.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+              <div class="file-item">
+                <div class="file-info">
+                  <div class="file-icon">PDF</div>
+                  <span class="file-name">Day 13 Report</span>
+                </div>
+                <div class="file-actions">
+                  <button class="btn btn-view" onclick="viewPdf('assets/pdfs/Week-02/Phase1_Week2_Day13.pdf', 'Day 13 Report')">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 7s2.5-5 6-5 6 5 6 5-2.5 5-6 5-6-5-6-5z"/><circle cx="7" cy="7" r="2"/></svg>
+                    View
+                  </button>
+                  <a class="btn btn-download" href="assets/pdfs/Week-02/Phase1_Week2_Day13.pdf" download>
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1v9m0 0l-3-3m3 3l3-3M2 13h10"/></svg>
+                    Download
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Week 03 -->
+        <div class="week-card fade-in" data-week="3">
+          <div class="week-header" onclick="toggleWeek(this)">
+            <div class="week-header-left">
+              <div class="week-number" style="background: linear-gradient(135deg, #00b894, #55efc4);">03</div>
+              <div class="week-info">
+                <h3>Week 03</h3>
+                <p>Coming soon</p>
+              </div>
+            </div>
+            <div class="week-meta">
+              <span class="file-count">0 files</span>
+              <svg class="chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+          <div class="week-files">
+            <div class="files-inner">
+              <p style="text-align:center; color: var(--text-muted); padding: 24px 0; font-size: 14px;">
+                Reports for Week 03 will be added soon.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /timeline -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">
+        Abhishek KV &middot; CyberShelter Cybersecurity Internship &middot;
+        <a class="footer-link" href="https://github.com/abhisheqjr/CyberShelter-Internship" target="_blank">View on GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- PDF Viewer Modal -->
+  <div class="modal-overlay" id="pdfModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Document</span>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdfFrame" title="PDF Viewer"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleWeek(header) {
+      header.closest('.week-card').classList.toggle('open');
+    }
+
+    function viewPdf(path, title) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('pdfFrame').src = path;
+      document.getElementById('pdfModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('pdfModal').classList.remove('active');
+      document.getElementById('pdfFrame').src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('pdfModal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Nav shadow on scroll
+    window.addEventListener('scroll', function() {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Fade-in on scroll
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
