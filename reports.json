@@ -1,0 +1,59 @@
+[
+  {
+    "week": "00",
+    "title": "Onboarding",
+    "desc": "Introduction, orientation & setup",
+    "folder": "Week-00-Onboarding",
+    "files": [
+      { "name": "CyberShelter Week 1 Onboarding Report", "file": "CyberShelter_Week1_Onboarding_Report_Abhishek_KV.pdf" }
+    ]
+  },
+  {
+    "week": "01",
+    "title": "Week 01",
+    "desc": "Practical delivery test & daily reports",
+    "folder": "Week-01",
+    "practical": true,
+    "files": [
+      { "name": "Week 1 Practical Delivery Test", "file": "Abhishek_Week1_Practical_Delivery_Test.pdf" },
+      { "name": "Day 1 Report", "file": "Week2_Day1.pdf" },
+      { "name": "Day 2 Report", "file": "Week2_Day2_Report.pdf" },
+      { "name": "Day 3 Report", "file": "Week2_Day3.pdf" },
+      { "name": "Day 4 Report", "file": "Week2_Day4.pdf" },
+      { "name": "Day 5 Report", "file": "Week2_Day5.pdf" },
+      { "name": "Day 6 Report", "file": "Week2_Day6.pdf" }
+    ]
+  },
+  {
+    "week": "02",
+    "title": "Week 02",
+    "desc": "Networking practical & daily reports",
+    "folder": "Week-02",
+    "practical": true,
+    "files": [
+      { "name": "Week 2 Practical Test — Networking", "file": "Abhishek_Week2_Practical_Test_Networking.pdf" },
+      { "name": "Day 8 Report", "file": "Phase1_Week2_Day8.pdf" },
+      { "name": "Day 9 Report", "file": "Phase1_Week2_Day9.pdf" },
+      { "name": "Day 10 Report", "file": "Phase1_Week2_Day10.pdf" },
+      { "name": "Day 11 Report", "file": "Phase1_Week2_Day11.pdf" },
+      { "name": "Day 12 Report", "file": "Phase1_Week2_Day12.pdf" },
+      { "name": "Day 13 Report", "file": "Phase1_Week2_Day13.pdf" }
+    ]
+  },
+  {
+    "week": "03",
+    "title": "Week 03",
+    "desc": "Practical test & daily reports",
+    "folder": "Week-03",
+    "practical": true,
+    "files": [
+      { "name": "Week 3 Practical Test", "file": "Phase1_Week3_PracticalTest.pdf" },
+      { "name": "Day 15 Report", "file": "Phase1_Week3_Day15.pdf" },
+      { "name": "Day 16 Report", "file": "Phase1_Week3_Day16.pdf" },
+      { "name": "Day 17 Report", "file": "Phase1_Week3_Day17.pdf" },
+      { "name": "Day 18 Report", "file": "Phase1_Week3_Day18.pdf" },
+      { "name": "Day 19 Report", "file": "Phase1_Week3_Day19.pdf" },
+      { "name": "Day 20 Report", "file": "Phase1_Week3_Day20.pdf" }
+    ]
+  }
+]
