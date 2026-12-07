@@ -55,5 +55,19 @@
       { "name": "Day 19 Report", "file": "Phase1_Week3_Day19.pdf" },
       { "name": "Day 20 Report", "file": "Phase1_Week3_Day20.pdf" }
     ]
+  },
+  {
+    "week": "04",
+    "title": "Week 04",
+    "desc": "Upcoming",
+    "folder": "Week-04",
+    "files": []
+  },
+  {
+    "week": "05",
+    "title": "Week 05",
+    "desc": "Upcoming",
+    "folder": "Week-05",
+    "files": []
   }
 ]
