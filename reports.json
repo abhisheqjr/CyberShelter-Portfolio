@@ -2,7 +2,7 @@
   {
     "week": "00",
     "title": "Onboarding",
-    "desc": "Introduction, orientation & setup",
+    "desc": "Introduction, Orientation & Program Setup",
     "folder": "Week-00-Onboarding",
     "files": [
       { "name": "CyberShelter Week 1 Onboarding Report", "file": "CyberShelter_Week1_Onboarding_Report_Abhishek_KV.pdf" }
@@ -11,7 +11,7 @@
   {
     "week": "01",
     "title": "Week 01",
-    "desc": "Practical delivery test & daily reports",
+    "desc": "Network Fundamentals & Security Basics",
     "folder": "Week-01",
     "practical": true,
     "files": [
@@ -27,7 +27,7 @@
   {
     "week": "02",
     "title": "Week 02",
-    "desc": "Networking practical & daily reports",
+    "desc": "Advanced Networking & Protocol Analysis",
     "folder": "Week-02",
     "practical": true,
     "files": [
