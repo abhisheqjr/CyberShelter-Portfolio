@@ -1369,44 +1369,6 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Back to top button */
-    .back-to-top {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      z-index: 90;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--bg-3);
-      border: 1px solid var(--border-2);
-      color: var(--text-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all var(--transition);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(12px);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .back-to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    .back-to-top:hover {
-      background: var(--bg-4);
-      border-color: rgba(0,232,138,0.3);
-      color: var(--green);
-      box-shadow: 0 0 20px rgba(0,232,138,0.1);
-    }
-    @media (max-width: 480px) {
-      .back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
-    }
   </style>
 </head>
 <body>
@@ -1621,11 +1583,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ═══════════ BACK TO TOP ═══════════ -->
-  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
 
   <!-- ═══════════ PDF MODAL ═══════════ -->
   <div class="modal-bg" id="pdfModal">
@@ -1887,11 +1844,9 @@
       if (e.key === 'Escape') closePdf();
     });
 
-    // ——— Nav scroll state & back-to-top ———
-    var backToTop = document.getElementById('backToTop');
+    // ——— Nav scroll state ———
     window.addEventListener('scroll', function() {
       document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
-      backToTop.classList.toggle('visible', window.scrollY > 500);
     });
 
     // ——— Mobile menu ———
