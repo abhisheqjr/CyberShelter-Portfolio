@@ -1299,6 +1299,7 @@
       }
       .nav-links.show .nav-cta { margin-left: 0; justify-content: center; }
       .mobile-menu-btn { display: flex; }
+      #themeToggleMobile { display: flex !important; }
 
       .hero { min-height: 100vh; min-height: 100dvh; padding: 100px 16px 60px; }
       .hero h1 { font-size: clamp(28px, 8vw, 36px); }
@@ -1369,9 +1370,168 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ═══════════════════════════════════════════════
+       PAGE LOADER
+    ═══════════════════════════════════════════════ */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-shield {
+      width: 48px;
+      height: 48px;
+      animation: loaderPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes loaderPulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    .loader-bar {
+      width: 120px;
+      height: 2px;
+      background: var(--bg-4);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--cyan));
+      border-radius: 2px;
+      animation: loaderFill 1.2s ease-out forwards;
+    }
+    @keyframes loaderFill {
+      to { width: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════════
+       DARK/LIGHT MODE TOGGLE
+    ═══════════════════════════════════════════════ */
+    .theme-toggle {
+      background: var(--bg-3);
+      border: 1px solid var(--border-2);
+      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-2);
+      transition: all var(--transition);
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+    .theme-toggle:hover {
+      color: var(--text-0);
+      border-color: var(--border-3);
+      background: var(--bg-4);
+    }
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+
+    /* Light mode overrides */
+    html.light {
+      --bg-0: #f5f5f7;
+      --bg-1: #eeeef0;
+      --bg-2: #e8e8ec;
+      --bg-3: #dddde2;
+      --bg-4: #d2d2d8;
+      --bg-5: #c8c8d0;
+      --border-1: #d0d0d8;
+      --border-2: #c0c0ca;
+      --border-3: #b0b0bc;
+      --text-0: #111118;
+      --text-1: #2a2a35;
+      --text-2: #555568;
+      --text-3: #7a7a90;
+      --text-4: #9a9ab0;
+      --green: #00b86e;
+      --green-dim: #009a5c;
+      --green-glow: rgba(0, 184, 110, 0.1);
+      --green-glow-md: rgba(0, 184, 110, 0.18);
+      --green-glow-lg: rgba(0, 184, 110, 0.28);
+      --cyan: #0098cc;
+      --cyan-dim: #007aa6;
+      --cyan-glow: rgba(0, 152, 204, 0.1);
+      --cyan-glow-md: rgba(0, 152, 204, 0.15);
+      --red: #e03040;
+      --red-glow: rgba(224, 48, 64, 0.1);
+      --shadow-card: 0 1px 3px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.06);
+      --shadow-elevated: 0 4px 12px rgba(0,0,0,0.1), 0 16px 48px rgba(0,0,0,0.08);
+    }
+    html.light .theme-toggle .icon-sun { display: block; }
+    html.light .theme-toggle .icon-moon { display: none; }
+    html.light .page-loader { background: var(--bg-0); }
+    html.light .nav { background: rgba(245,245,247,0.8); }
+    html.light .hero-glow-1 { background: rgba(0,184,110,0.08); }
+    html.light .hero-glow-2 { background: rgba(0,152,204,0.06); }
+    html.light .noise-overlay { opacity: 0.015; }
+    html.light .week-num { color: #fff; }
+    html.light .text-gradient {
+      background: linear-gradient(135deg, #00885a 0%, #006fa0 60%, #00885a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ═══════════════════════════════════════════════
+       PDF THUMBNAIL PREVIEW
+    ═══════════════════════════════════════════════ */
+    .file-type-thumb {
+      width: 38px;
+      height: 48px;
+      border-radius: 6px;
+      border: 1px solid var(--border-1);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-1);
+      position: relative;
+    }
+    .file-type-thumb canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .file-type-thumb .thumb-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--red);
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--red-glow);
+      border: 1px solid rgba(255,71,87,0.12);
+    }
   </style>
 </head>
 <body>
+
+  <!-- ═══════════ PAGE LOADER ═══════════ -->
+  <div class="page-loader" id="pageLoader">
+    <svg class="loader-shield" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
 
   <!-- Particle canvas background -->
   <canvas id="particleCanvas"></canvas>
@@ -1396,10 +1556,20 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
       </div>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme" style="display:none;">
+          <svg class="icon-moon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -1431,15 +1601,15 @@
       </div>
       <div class="hero-metrics">
         <div class="metric">
-          <div class="metric-value">04<span class="accent">+</span></div>
+          <div class="metric-value">00<span class="accent">+</span></div>
           <div class="metric-label">Weeks</div>
         </div>
         <div class="metric">
-          <div class="metric-value">21<span class="accent">+</span></div>
+          <div class="metric-value">00<span class="accent">+</span></div>
           <div class="metric-label">Reports</div>
         </div>
         <div class="metric">
-          <div class="metric-value">03</div>
+          <div class="metric-value">00</div>
           <div class="metric-label">Practicals</div>
         </div>
       </div>
@@ -1633,8 +1803,31 @@
     </div>
   </div>
 
+  <!-- PDF.js for thumbnails -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
   <!-- ═══════════ SCRIPTS ═══════════ -->
   <script>
+    // ——— Page loader dismiss ———
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 1300);
+    });
+
+    // ——— Theme toggle ———
+    (function() {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light') document.documentElement.classList.add('light');
+    })();
+    function toggleTheme() {
+      document.documentElement.classList.toggle('light');
+      var isLight = document.documentElement.classList.contains('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    }
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+
     // ——— Particle network background ———
     (function() {
       var canvas = document.getElementById('particleCanvas');
@@ -1756,6 +1949,22 @@
       var d = document.createElement('div'); d.textContent = s; return d.innerHTML;
     }
 
+    function animateCounter(el, target, suffix) {
+      var start = 0;
+      var duration = 1200;
+      var startTime = null;
+      function step(ts) {
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(eased * target);
+        var display = ('0' + current).slice(-2);
+        el.innerHTML = display + (suffix ? '<span class="accent">' + suffix + '</span>' : '');
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
     function renderReports(data) {
       var container = document.getElementById('reportsContainer');
       var totalReports = 0;
@@ -1788,7 +1997,7 @@
           w.files.forEach(function(f) {
             var path = 'assets/pdfs/' + w.folder + '/' + f.file;
             html += '<div class="file-row">';
-            html += '<div class="file-row-left"><div class="file-type">PDF</div><span class="file-label">' + escHtml(f.name) + '</span></div>';
+            html += '<div class="file-row-left"><div class="file-type-thumb" data-pdf="' + path + '"><canvas></canvas><div class="thumb-fallback">PDF</div></div><span class="file-label">' + escHtml(f.name) + '</span></div>';
             html += '<div class="file-row-right">';
             html += '<button class="btn-sm btn-view" onclick="openPdf(\'' + path.replace(/'/g,"\\'") + '\',\'' + escHtml(f.name).replace(/'/g,"\\'") + '\')">' + viewSvg + ' View</button>';
             html += '<a class="btn-sm btn-dl" href="' + path + '" download>' + dlSvg + ' Save</a>';
@@ -1801,12 +2010,44 @@
 
       container.innerHTML = html;
 
-      // Update hero metrics
+      // Animated counter for hero metrics
       var metricEls = document.querySelectorAll('.metric-value');
       if (metricEls.length >= 3) {
-        metricEls[0].innerHTML = ('0' + data.length).slice(-2) + '<span class="accent">+</span>';
-        metricEls[1].innerHTML = ('0' + totalReports).slice(-2) + '<span class="accent">+</span>';
-        metricEls[2].innerHTML = ('0' + totalPracticals).slice(-2);
+        var targets = [
+          { el: metricEls[0], val: data.length, suffix: '+' },
+          { el: metricEls[1], val: totalReports, suffix: '+' },
+          { el: metricEls[2], val: totalPracticals, suffix: '' }
+        ];
+        var metricObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              metricObserver.disconnect();
+              targets.forEach(function(t) { animateCounter(t.el, t.val, t.suffix); });
+            }
+          });
+        }, { threshold: 0.3 });
+        metricObserver.observe(document.querySelector('.hero-metrics'));
+      }
+
+      // Render PDF thumbnails
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        container.querySelectorAll('.file-type-thumb').forEach(function(el) {
+          var url = el.getAttribute('data-pdf');
+          if (!url) return;
+          pdfjsLib.getDocument(url).promise.then(function(pdf) {
+            return pdf.getPage(1);
+          }).then(function(page) {
+            var vp = page.getViewport({ scale: 0.15 });
+            var canvas = el.querySelector('canvas');
+            var ctx = canvas.getContext('2d');
+            canvas.width = vp.width;
+            canvas.height = vp.height;
+            page.render({ canvasContext: ctx, viewport: vp });
+            var fb = el.querySelector('.thumb-fallback');
+            if (fb) fb.style.display = 'none';
+          }).catch(function() {});
+        });
       }
 
       // Re-observe reveals
