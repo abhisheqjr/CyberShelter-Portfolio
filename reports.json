@@ -59,9 +59,12 @@
   {
     "week": "04",
     "title": "Week 04",
-    "desc": "Upcoming",
+    "desc": "Daily reports",
     "folder": "Week-04",
-    "files": []
+    "files": [
+      { "name": "Day 22 Report", "file": "Phase1_Week4_Day22.pdf" },
+      { "name": "Day 23 Report", "file": "Phase1_Week4_Day23.pdf" }
+    ]
   },
   {
     "week": "05",
