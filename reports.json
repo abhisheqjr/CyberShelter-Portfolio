@@ -59,11 +59,17 @@
   {
     "week": "04",
     "title": "Week 04",
-    "desc": "Daily reports",
+    "desc": "Practical test & daily reports",
     "folder": "Week-04",
+    "practical": true,
     "files": [
+      { "name": "Week 4 Practical Test", "file": "Phase1_Week4_PracticalTest.pdf" },
       { "name": "Day 22 Report", "file": "Phase1_Week4_Day22.pdf" },
-      { "name": "Day 23 Report", "file": "Phase1_Week4_Day23.pdf" }
+      { "name": "Day 23 Report", "file": "Phase1_Week4_Day23.pdf" },
+      { "name": "Day 24 Report", "file": "Phase1_Week4_Day24.pdf" },
+      { "name": "Day 25 Report", "file": "Phase1_Week4_Day25.pdf" },
+      { "name": "Day 26 Report", "file": "Phase1_Week4_Day26.pdf" },
+      { "name": "Day 27 Report", "file": "Phase1_Week4_Day27.pdf" }
     ]
   },
   {
